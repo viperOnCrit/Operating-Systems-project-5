@@ -1,6 +1,7 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+#include <sstream>
 
 
 struct task
@@ -10,17 +11,31 @@ struct task
     int burst_time; // CPU time requested by a task
 };
 
+
 task create_task(std::string line) {
     task p;
     //split each line by space
-
-    p.id = id;
-    p.arrival_time = arrival_time;
-    p.burst_time = burst_time;
+    using namespace std;
+    istringstream iss(line); // Use the input line to initialize the stringstream
+    string s;
+    int i = 0;
+    int value[3];
+    while ( std::getline(iss, s, ' ' ) ) { // Use iss as the input stream
+        value[i] = stoi(s); // Convert the string to an integer
+        i++;
+  }
+    p.id = value[0];
+    p.arrival_time = value[1];
+    p.burst_time = value[2];
     return p;
 }
 
-
+void print_task(const task& t) {
+    std::cout << "Task ID: " << t.id 
+              << ", Arrival Time: " << t.arrival_time 
+              << ", Burst Time: " << t.burst_time 
+              << std::endl;
+}
 
 
 
@@ -32,8 +47,9 @@ int main() {
     }
 
     std::string line;
+
     while (std::getline(inputFile, line)) { // Read the file line by line
-        create_task(line);
+      print_task(create_task(line));
     }
     inputFile.close(); // Close the file
 
