@@ -1,8 +1,10 @@
 #include <iostream>
 #include <fstream>
-#include <string>
-#include <sstream>
 #include <vector>
+#include "task.h"
+#include "readFile.h"
+
+
 
 struct task
 {
@@ -11,52 +13,14 @@ struct task
     int burst_time;   // CPU time requested by a task
 };
 
-task create_task(std::string line)
-{
-    task p;
-    // split each line by space
-    using namespace std;
-    istringstream iss(line); // Use the input line to initialize the stringstream
-    string s;
-    int i = 0;
-    int value[3];
-    while (std::getline(iss, s, ' '))
-    {                       // Use iss as the input stream
-        value[i] = stoi(s); // Convert the string to an integer
-        i++;
-    }
-    p.id = value[0];
-    p.arrival_time = value[1];
-    p.burst_time = value[2];
-    return p;
-}
 
-void print_task(const task &t)
-{
-    std::cout << "Task ID: " << t.id
-              << ", Arrival Time: " << t.arrival_time
-              << ", Burst Time: " << t.burst_time
-              << std::endl;
-}
 
 int main()
 {
-    std::ifstream inputFile("task.list"); // Open the file for reading
-    if (!inputFile)
-    {
-        std::cerr << "Error: Could not open the file!" << std::endl;
-        return 1; // Exit with an error code
-    }
+    std::string inputFile = "task.list";
 
     std::string line;
-    std::vector<task> tasks; // Vector to store tasks
-    while (std::getline(inputFile, line))
-    { // Read the file line by line
-        task test = create_task(line);
-        print_task(test); // Print the task TO BE REMOVED
-        tasks.push_back(test); // Add the task to the vector
-    }
-    inputFile.close(); // Close the file
+    std::vector<task> queue = read_tasks_from_file(inputFile); // Vector to store queue
 
     // start the scheduling algorithm
 
