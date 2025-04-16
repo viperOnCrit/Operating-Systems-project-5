@@ -2,6 +2,7 @@
 #include <fstream>
 #include <string>
 #include <sstream>
+#include <vector>
 
 struct task
 {
@@ -48,20 +49,17 @@ int main()
     }
 
     std::string line;
+    std::vector<task> tasks; // Vector to store tasks
     while (std::getline(inputFile, line))
     { // Read the file line by line
-        print_task(create_task(line));
+        task test = create_task(line);
+        print_task(test); // Print the task TO BE REMOVED
+        tasks.push_back(test); // Add the task to the vector
     }
     inputFile.close(); // Close the file
 
     // start the scheduling algorithm
 
-    /*
-    basic idea, make each task a thread, have have them all properlly start once the simulation starts
-    have them run in parallel, announcing that they want to start (with proper brust time)
-    the burst time is done with a sleep command
-
-    */
 
     // first come first serve
     /* simple as, have each proccess get in  a queue when ready and pop the queue and let it run, repeat */
