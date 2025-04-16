@@ -2,7 +2,6 @@
 #ifndef TASK_H
 #define TASK_H
 
-#include "task.h"
 #include <iostream>
 #include <string>
 #include <sstream>

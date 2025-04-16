@@ -1,8 +1,7 @@
 #include <iostream>
 #include <fstream>
 #include <vector>
-#include <task.h>
-#include <task.cpp>
+#include "readFile.h"
 
 using namespace std;
 
@@ -14,7 +13,7 @@ vector<task> read_tasks_from_file(const string &filename)
     if (!inputFile)
     {
         cerr << "Error: Could not open the file!" << std::endl;
-        return {}; // Return an empty vector to indicate failure
+        return {}; // Return an empty vector to indicate failure\
     }
 
     string line;

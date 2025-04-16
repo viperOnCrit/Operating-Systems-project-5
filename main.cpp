@@ -6,12 +6,6 @@
 
 
 
-struct task
-{
-    int id;
-    int arrival_time; // time instance at which a task arrives
-    int burst_time;   // CPU time requested by a task
-};
 
 
 
