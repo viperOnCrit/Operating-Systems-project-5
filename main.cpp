@@ -5,10 +5,6 @@
 #include "readFile.h"
 
 
-
-
-
-
 int main()
 {
     std::string inputFile = "task.list";

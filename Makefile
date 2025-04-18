@@ -8,7 +8,7 @@ CXXFLAGS = -g -Wall -std=c++17
 TARGET = main
 
 # Source files
-SRCS = main.cpp
+SRCS = main.cpp readFile.cpp task.cpp
 
 # Object files
 OBJS = $(SRCS:.cpp=.o)
@@ -18,12 +18,12 @@ all: $(TARGET)
 
 # Rule to build the target
 $(TARGET): $(OBJS)
-    $(CXX) $(CXXFLAGS) -o $(TARGET) $(OBJS)
+	$(CXX) $(CXXFLAGS) -o $(TARGET) $(OBJS)
 
 # Rule to build object files
 %.o: %.cpp
-    $(CXX) $(CXXFLAGS) -c $< -o $@
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 # Clean rule
 clean:
-    rm -f $(OBJS) $(TARGET)
+	rm -f $(OBJS) $(TARGET)

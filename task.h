@@ -12,5 +12,7 @@ struct task
     int arrival_time; // time instance at which a task arrives
     int burst_time;   // CPU time requested by a task
 };
+task create_task(std::string line);
+void print_task(const task &t);
 
 #endif // TASK_H
