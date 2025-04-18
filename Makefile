@@ -8,7 +8,7 @@ CXXFLAGS = -g -Wall -std=c++17
 TARGET = main
 
 # Source files
-SRCS = main.cpp readFile.cpp task.cpp
+SRCS = main.cpp readFile.cpp task.cpp algorithms.cpp
 
 # Object files
 OBJS = $(SRCS:.cpp=.o)

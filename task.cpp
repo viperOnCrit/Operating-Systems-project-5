@@ -2,6 +2,7 @@
 #include <iostream>
 #include <string>
 #include <sstream>
+#include <vector>
 
 using namespace std;
 task create_task(string line)
@@ -30,4 +31,16 @@ void print_task(const task &t)
          << ", Arrival Time: " << t.arrival_time
          << ", Burst Time: " << t.burst_time
          << std::endl;
+}
+
+void finish_task(int time, vector<task> &queue, int taskID)
+{
+    cout << "<time " << time << "> proccess " << queue[taskID].id << " is finished..." << endl;
+    queue.erase(queue.begin() + taskID);
+}
+
+void preform_active_task(int time, task &task)
+{
+    cout << "<time " << time << "> proccess " << task.id << " is running" << endl;
+    task.burst_time--;
 }

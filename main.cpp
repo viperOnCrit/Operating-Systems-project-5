@@ -5,48 +5,10 @@
 #include <unistd.h>
 #include "task.h"
 #include "readFile.h"
+#include "algorithms.h"
 using namespace std;
 int atomictime = 5; // global variable to keep track of the current time
 
-void preform_active_task(int time, task &task)
-{
-    cout << "<time " << time << "> proccess " << task.id << " is running" << endl;
-    task.burst_time--;
-}
-void finish_task(int time, vector<task> &queue, int taskID){
-    cout << "<time " << time << "> proccess " << queue[taskID].id << " is finished..." << endl;
-    queue.erase(queue.begin() + taskID);
-
-}
-
-void first_come_first_serve(vector<task> queue)
-{
-    int currentTime = 0;    // this is the current time (goes in values of 5, divide by 5 for printActiveTask)
-    while (queue.size() > 1)
-    {
-        bool taskPreformed = false;
-        for (int i = 0; i < queue.size(); i++) // check if any new tasks
-        {
-            task current_task = queue[i];
-            while (current_task.arrival_time <= currentTime)
-            {
-                taskPreformed = true;
-                preform_active_task(currentTime, queue[i]);
-                if (queue[i].burst_time <= 0)
-                {
-                    currentTime++;
-                    finish_task(currentTime, queue, i);
-                    break;
-                }
-                currentTime++;
-            }
-            if(taskPreformed){
-                break;
-            }
-        }
-        currentTime++; //wait
-    }
-}
 
 // Function to wait for any key press
 void wait_for_keypress() {
@@ -75,8 +37,9 @@ int main()
     wait_for_keypress(); // Wait for any key press again
     cout<< "========================================================================" << endl;
     first_come_first_serve(tasks);
-    /* simple as, have each proccess get in  a queue when ready and pop the queue and let it run, repeat */
 
     // shortest remaining time first
+
+    // round robin
     return 0;
 }

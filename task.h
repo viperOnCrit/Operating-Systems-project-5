@@ -5,6 +5,7 @@
 #include <iostream>
 #include <string>
 #include <sstream>
+#include <vector>
 
 struct task
 {
@@ -14,5 +15,7 @@ struct task
 };
 task create_task(std::string line);
 void print_task(const task &t);
+void finish_task(int time, std::vector<task> &queue, int taskID);
+void preform_active_task(int time, task &task);
 
 #endif // TASK_H
