@@ -21,7 +21,6 @@ vector<task> read_tasks_from_file(const string &filename)
     while (getline(inputFile, line))
     { // Read the file line by line
         task test = create_task(line);
-        print_task(test);      // Print the task TO BE REMOVED
         queue.push_back(test); // Add the task to the vector
     }
     inputFile.close(); // Close the file
