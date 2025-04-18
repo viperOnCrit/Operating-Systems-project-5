@@ -1,6 +1,8 @@
 #include <iostream>
 #include <fstream>
 #include <vector>
+#include <termios.h>
+#include <unistd.h>
 #include "task.h"
 #include "readFile.h"
 using namespace std;
@@ -12,7 +14,7 @@ void preform_active_task(int time, task &task)
     task.burst_time--;
 }
 void finish_task(int time, vector<task> &queue, int taskID){
-    cout << "<time " << time << "> proccess " << queue[taskID].id << " is finished" << endl;
+    cout << "<time " << time << "> proccess " << queue[taskID].id << " is finished..." << endl;
     queue.erase(queue.begin() + taskID);
 
 }
@@ -34,7 +36,6 @@ void first_come_first_serve(vector<task> queue)
                 {
                     currentTime++;
                     finish_task(currentTime, queue, i);
-                    currentTime++;
                     break;
                 }
                 currentTime++;
@@ -47,6 +48,17 @@ void first_come_first_serve(vector<task> queue)
     }
 }
 
+// Function to wait for any key press
+void wait_for_keypress() {
+    termios oldt, newt;
+    tcgetattr(STDIN_FILENO, &oldt); // Get current terminal settings
+    newt = oldt;
+    newt.c_lflag &= ~(ICANON | ECHO); // Disable canonical mode and echo
+    tcsetattr(STDIN_FILENO, TCSANOW, &newt); // Apply new settings
+    getchar(); // Wait for a key press
+    tcsetattr(STDIN_FILENO, TCSANOW, &oldt); // Restore old settings
+}
+
 int main()
 {
     string inputFile = "task.list";
@@ -54,12 +66,14 @@ int main()
     string line;
     vector<task> tasks = read_tasks_from_file(inputFile); // Vector to store queue
     cout << "There are "<< tasks.size() <<" tasks loaded from \"" << inputFile << "\". Press any key to continue ...  " << endl;
+    wait_for_keypress(); // Wait for any key press
     
     // start the scheduling algorithm
 
     // first come first serve
-    cout << "Starting First Come First Serve, press any key to start" << endl;
-    cin.get();
+    cout << "Starting First Come First Serve, press any key to start..." << endl;
+    wait_for_keypress(); // Wait for any key press again
+    cout<< "========================================================================" << endl;
     first_come_first_serve(tasks);
     /* simple as, have each proccess get in  a queue when ready and pop the queue and let it run, repeat */
 
