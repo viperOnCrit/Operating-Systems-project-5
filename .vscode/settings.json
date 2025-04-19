@@ -62,5 +62,12 @@
         "thread": "cpp",
         "variant": "cpp",
         ".cpp": "cpp",
-    }
+    },
+    "makefile.launchConfigurations": [
+        {
+            "cwd": "/home/viper/Operating Systems projects/Operating-Systems-project-5",
+            "binaryPath": "/home/viper/Operating Systems projects/Operating-Systems-project-5/main",
+            "binaryArgs": []
+        }
+    ]
 }

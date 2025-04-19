@@ -1,10 +1,24 @@
 #include <vector>
 #include "task.h"
 #include "readFile.h"
+#include <algorithm> // Required for std::find
 using namespace std;
+
+bool contains(vector<task> queue, task t)
+{
+    for (int i = 0; i < queue.size(); i++)
+    {
+        if (queue[i].id == t.id)
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
 void first_come_first_serve(vector<task> queue)
 {
-    int currentTime = 0; // this is the current time (goes in values of 5, divide by 5 for printActiveTask)
+    int currentTime = 0; // this is the current time 
     while (queue.size() > 0)
     {
         bool taskPreformed = false;
@@ -36,7 +50,7 @@ void first_come_first_serve(vector<task> queue)
 
 void shortest_time_remaining_first(std::vector<task> queue)
 {
-    int currentTime = 0; // this is the current time (goes in values of 5, divide by 5 for printActiveTask)
+    int currentTime = 0; // this is the current time 
     while (queue.size() > 0)
     {
         task shortestTask = create_task("0 0 99999999");
@@ -69,4 +83,18 @@ void shortest_time_remaining_first(std::vector<task> queue)
     }
     cout << "<time " << currentTime << "> All processes finish ......" << endl;
     // TODO: do summary of tasks
+}
+
+void round_robin(std::vector<task> queue){ //NOT FINISHED
+    vector<int> doneForLoopTasks;
+    int currentTime = 0; // this is the current time 
+    bool taskPreformed = false;
+    while (queue.size() > 0)
+    {
+
+    }
+    cout << "<time " << currentTime << "> All processes finish ......" << endl;
+    // TODO: summary of tasks
+
+
 }

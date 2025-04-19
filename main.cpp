@@ -27,18 +27,18 @@ int main()
         cout<< "========================================================================" << endl;
         first_come_first_serve(tasks);
     }
-    else if (mode == "RR" || mode == "rr")
-    {
-        cout << "Starting Round Robin..." << endl;
-        cout << "NOT IMPLEMENTED YET" << endl;
-        //round_robin(tasks);
-    }
+
     else if (mode == "SRTF" || mode == "srtf")
     {
-        cout << "Starting shortest remaining time first.." << endl;
+        cout << "Starting shortest remaining time first..." << endl;
         sleep(1); // Sleep for a bit to make sure the user sees the message
         cout<< "========================================================================" << endl;
         shortest_time_remaining_first(tasks);
+    }
+        else if (mode == "RR" || mode == "rr")
+    {
+        cout << "Starting Round Robin..." << endl;
+        round_robin(tasks);
     }
     else
     {
