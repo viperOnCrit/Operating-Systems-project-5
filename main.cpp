@@ -1,7 +1,6 @@
 #include <iostream>
 #include <fstream>
 #include <vector>
-#include <termios.h>
 #include <unistd.h>
 #include "readFile.h"
 #include "algorithms.h"
@@ -9,39 +8,41 @@ using namespace std;
 int atomictime = 5; // global variable to keep track of the current time
 
 
-// Function to wait for any key press
-void wait_for_keypress() {
-    termios oldt, newt;
-    tcgetattr(STDIN_FILENO, &oldt); // Get current terminal settings
-    newt = oldt;
-    newt.c_lflag &= ~(ICANON | ECHO); // Disable canonical mode and echo
-    tcsetattr(STDIN_FILENO, TCSANOW, &newt); // Apply new settings
-    getchar(); // Wait for a key press
-    tcsetattr(STDIN_FILENO, TCSANOW, &oldt); // Restore old settings
-}
 
 int main()
 {
     string inputFile = "task.list";
-
     string line;
     vector<task> tasks = read_tasks_from_file(inputFile); // Vector to store queue
-    cout << "There are "<< tasks.size() <<" tasks loaded from \"" << inputFile << "\". Press any key to continue ...  " << endl;
-    wait_for_keypress(); // Wait for any key press
+    cout << "There are "<< tasks.size() <<" tasks loaded from \"" << inputFile << "\"." << endl;
     
     // start the scheduling algorithm
-
-    // first come first serve
-    cout << "Starting First Come First Serve, press any key to start..." << endl;
-    wait_for_keypress(); // Wait for any key press again
-    cout<< "========================================================================" << endl;
-    first_come_first_serve(tasks);
-    cout<< "========================================================================" << endl;
-    // shortest remaining time first
-    cout << "Starting shortest remaining time first, press any key to start..." << endl;
-    wait_for_keypress(); // Wait for any key press again
-    cout<< "========================================================================" << endl;
-    shortest_time_remaining_first(tasks);
-    // round robin
+    cout << "please input mode [FCFS|RR|SRTF] (default: FCFS): ";
+    string mode;
+    cin >> mode;
+    if (mode == "FCFS" || mode == "fcfs") //first come first serve
+    {
+        cout << "Starting First Come First Serve..." << endl;
+        sleep(1); // Sleep for a bit to make sure the user sees the message
+        cout<< "========================================================================" << endl;
+        first_come_first_serve(tasks);
+    }
+    else if (mode == "RR" || mode == "rr")
+    {
+        cout << "Starting Round Robin..." << endl;
+        cout << "NOT IMPLEMENTED YET" << endl;
+        //round_robin(tasks);
+    }
+    else if (mode == "SRTF" || mode == "srtf")
+    {
+        cout << "Starting shortest remaining time first.." << endl;
+        sleep(1); // Sleep for a bit to make sure the user sees the message
+        cout<< "========================================================================" << endl;
+        shortest_time_remaining_first(tasks);
+    }
+    else
+    {
+        cout << "Invalid mode, closing..." << endl;
+    }
     return 0;
 }

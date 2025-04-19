@@ -30,6 +30,7 @@ void first_come_first_serve(vector<task> queue)
         }
         currentTime++; // wait
     }
+    cout << "<time " << currentTime << "> All processes finish ......" << endl;
     // TODO: summary of tasks
 }
 
@@ -54,12 +55,11 @@ void shortest_time_remaining_first(std::vector<task> queue)
         { // found a task to run
             taskPreformed = true;
             preform_active_task(currentTime, queue[shortestTaskIndex]);
+            currentTime++;
             if (queue[shortestTaskIndex].burst_time <= 0)
             {
-                currentTime++;
                 finish_task(currentTime, queue, shortestTaskIndex);
             }
-            currentTime++;
         }
         else
         {
@@ -67,5 +67,6 @@ void shortest_time_remaining_first(std::vector<task> queue)
             currentTime++; // wait
         }
     }
+    cout << "<time " << currentTime << "> All processes finish ......" << endl;
     // TODO: do summary of tasks
 }
