@@ -6,13 +6,13 @@ using namespace std;
 void first_come_first_serve(vector<task> queue)
 {
     int currentTime = 0;    // this is the current time (goes in values of 5, divide by 5 for printActiveTask)
-    while (queue.size() > 1)
+    while (queue.size() > 0)
     {
         bool taskPreformed = false;
         for (int i = 0; i < queue.size(); i++) // check if any new tasks
         {
-            task current_task = queue[i];
-            while (current_task.arrival_time <= currentTime)
+            task currentTask = queue[i];
+            while (currentTask.arrival_time <= currentTime)
             {
                 taskPreformed = true;
                 preform_active_task(currentTime, queue[i]);
