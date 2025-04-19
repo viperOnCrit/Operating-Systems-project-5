@@ -2,10 +2,9 @@
 #include "task.h"
 #include "readFile.h"
 using namespace std;
-//FIXME: porcess 6 is not being printed
 void first_come_first_serve(vector<task> queue)
 {
-    int currentTime = 0;    // this is the current time (goes in values of 5, divide by 5 for printActiveTask)
+    int currentTime = 0; // this is the current time (goes in values of 5, divide by 5 for printActiveTask)
     while (queue.size() > 0)
     {
         bool taskPreformed = false;
@@ -24,11 +23,49 @@ void first_come_first_serve(vector<task> queue)
                 }
                 currentTime++;
             }
-            if(taskPreformed){
+            if (taskPreformed)
+            {
                 break;
             }
         }
-        currentTime++; //wait
+        currentTime++; // wait
     }
-    // do summary of tasks
+    // TODO: summary of tasks
+}
+
+void shortest_time_remaining_first(std::vector<task> queue)
+{
+    int currentTime = 0; // this is the current time (goes in values of 5, divide by 5 for printActiveTask)
+    while (queue.size() > 0)
+    {
+        task shortestTask = create_task("0 0 99999999");
+        int shortestTaskIndex = -1;
+        bool taskPreformed = false;
+        for (int i = 0; i < queue.size(); i++) // check if any new tasks
+        {
+            task currentTask = queue[i];
+            if (currentTask.arrival_time <= currentTime && currentTask.burst_time < shortestTask.burst_time) // looking for the shortest task
+            {
+                shortestTask = currentTask;
+                shortestTaskIndex = i;
+            }
+        }
+        if (shortestTask.id != 0)
+        { // found a task to run
+            taskPreformed = true;
+            preform_active_task(currentTime, queue[shortestTaskIndex]);
+            if (queue[shortestTaskIndex].burst_time <= 0)
+            {
+                currentTime++;
+                finish_task(currentTime, queue, shortestTaskIndex);
+            }
+            currentTime++;
+        }
+        else
+        {
+            cout << "<time " << currentTime << "> WAITED FOR TASK " << endl;
+            currentTime++; // wait
+        }
+    }
+    // TODO: do summary of tasks
 }

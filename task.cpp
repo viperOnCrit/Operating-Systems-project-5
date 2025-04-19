@@ -5,6 +5,9 @@
 #include <vector>
 
 using namespace std;
+// Function to create a task from a string line
+// The line should be in the format "id arrival_time burst_time"
+// Example: "1 0 5" means task with ID 1, arrival time 0, and burst time 5
 task create_task(string line)
 {
     task p;
@@ -35,12 +38,12 @@ void print_task(const task &t)
 
 void finish_task(int time, vector<task> &queue, int taskID)
 {
-    cout << "<time " << time << "> proccess " << queue[taskID].id << " is finished..." << endl;
+    cout << "<time " << time << "> process " << queue[taskID].id << " is finished..." << endl;
     queue.erase(queue.begin() + taskID);
 }
 
 void preform_active_task(int time, task &task)
 {
-    cout << "<time " << time << "> proccess " << task.id << " is running" << endl;
+    cout << "<time " << time << "> process " << task.id << " is running" << endl;
     task.burst_time--;
 }

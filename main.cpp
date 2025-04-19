@@ -36,9 +36,12 @@ int main()
     wait_for_keypress(); // Wait for any key press again
     cout<< "========================================================================" << endl;
     first_come_first_serve(tasks);
-
+    cout<< "========================================================================" << endl;
     // shortest remaining time first
-
+    cout << "Starting shortest remaining time first, press any key to start..." << endl;
+    wait_for_keypress(); // Wait for any key press again
+    cout<< "========================================================================" << endl;
+    shortest_time_remaining_first(tasks);
     // round robin
     return 0;
 }
