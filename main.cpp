@@ -3,7 +3,6 @@
 #include <vector>
 #include <termios.h>
 #include <unistd.h>
-#include "task.h"
 #include "readFile.h"
 #include "algorithms.h"
 using namespace std;
