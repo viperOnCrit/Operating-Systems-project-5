@@ -18,7 +18,7 @@ bool contains(vector<task> queue, task t)
 
 void first_come_first_serve(vector<task> queue)
 {
-    int currentTime = 0; // this is the current time 
+    int currentTime = 0; // this is the current time
     while (queue.size() > 0)
     {
         bool taskPreformed = false;
@@ -50,7 +50,7 @@ void first_come_first_serve(vector<task> queue)
 
 void shortest_time_remaining_first(std::vector<task> queue)
 {
-    int currentTime = 0; // this is the current time 
+    int currentTime = 0; // this is the current time
     while (queue.size() > 0)
     {
         task shortestTask = create_task("0 0 99999999");
@@ -85,16 +85,58 @@ void shortest_time_remaining_first(std::vector<task> queue)
     // TODO: do summary of tasks
 }
 
-void round_robin(std::vector<task> queue){ //NOT FINISHED
-    vector<int> doneForLoopTasks;
-    int currentTime = 0; // this is the current time 
+void round_robin(std::vector<task> queue,int timeQuantum = 1)
+{ // NOT FINISHED
+    if(timeQuantum <= 0)
+    {
+        cout << "Time quantum must be greater than 0" << endl;
+        return;
+    }
+    vector<task> activeLoop;
+    int currentTime = 0; // this is the current time
     bool taskPreformed = false;
-    while (queue.size() > 0)
+    do
     {
 
-    }
+        for (int i = 0; i < queue.size(); i++) // check if any new tasks
+        {
+            task currentTask = queue[i];
+            if (queue[i].arrival_time <= currentTime)
+            {
+                activeLoop.push_back(queue[i]);
+                queue.erase(queue.begin() + i);
+                i--;
+            }
+        }
+        if (activeLoop.size() > 0)
+        {
+            task currentTask = activeLoop[0];
+            for (int i = 0; i < timeQuantum; i++)
+            {
+                preform_active_task(currentTime, currentTask);
+                currentTime++;
+                if (currentTask.burst_time <= 0)
+                {
+                    break;
+                }
+            }
+            if (currentTask.burst_time <= 0)
+            { // removed if finished
+                finish_task(currentTime, activeLoop, 0);
+                activeLoop.erase(activeLoop.begin());
+            }
+            else
+            { // but to back of loop if not finished
+                activeLoop.push_back(currentTask);
+                activeLoop.erase(activeLoop.begin());
+            }
+        }
+        else
+        {
+            cout << "<time " << currentTime << "> WAITED FOR TASK " << endl;
+            currentTime++; // wait
+        }
+    } while (queue.size() > 0 || activeLoop.size() > 0);
     cout << "<time " << currentTime << "> All processes finish ......" << endl;
     // TODO: summary of tasks
-
-
 }

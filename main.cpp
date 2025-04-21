@@ -38,7 +38,7 @@ int main()
         else if (mode == "RR" || mode == "rr")
     {
         cout << "Starting Round Robin..." << endl;
-        round_robin(tasks);
+        round_robin(tasks,4);
     }
     else
     {
