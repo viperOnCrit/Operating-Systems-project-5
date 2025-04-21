@@ -29,13 +29,14 @@ void first_come_first_serve(vector<task> queue)
             {
                 taskPreformed = true;
                 preform_active_task(currentTime, queue[i]);
+                currentTime++;
                 if (queue[i].burst_time <= 0)
                 {
-                    currentTime++;
                     finish_task(currentTime, queue, i);
+                    currentTime--;
                     break;
                 }
-                currentTime++;
+
             }
             if (taskPreformed)
             {
@@ -44,7 +45,7 @@ void first_come_first_serve(vector<task> queue)
         }
         currentTime++; // wait
     }
-    cout << "<time " << currentTime << "> All processes finish ......" << endl;
+    cout << "<time " << currentTime << "> All processes finish ....." << endl;
     // TODO: summary of tasks
 }
 
@@ -59,10 +60,22 @@ void shortest_time_remaining_first(std::vector<task> queue)
         for (int i = 0; i < queue.size(); i++) // check if any new tasks
         {
             task currentTask = queue[i];
-            if (currentTask.arrival_time <= currentTime && currentTask.burst_time < shortestTask.burst_time) // looking for the shortest task
+            if (currentTask.arrival_time <= currentTime) // looking for the shortest task
             {
-                shortestTask = currentTask;
-                shortestTaskIndex = i;
+                if (currentTask.burst_time < shortestTask.burst_time)
+                { // we know for certain that this is the shortest we currently checked 
+                    shortestTask = currentTask; //set the shortest task
+                    shortestTaskIndex = i;
+                }
+                else if (currentTask.burst_time == shortestTask.burst_time)
+                { // if we have a tie, we will pick the one that arrived first
+                    if (currentTask.arrival_time < shortestTask.arrival_time)
+                    {
+                        shortestTask = currentTask;
+                        shortestTaskIndex = i;
+                    }
+                }
+
             }
         }
         if (shortestTask.id != 0)
@@ -81,7 +94,7 @@ void shortest_time_remaining_first(std::vector<task> queue)
             currentTime++; // wait
         }
     }
-    cout << "<time " << currentTime << "> All processes finish ......" << endl;
+    cout << "<time " << currentTime << "> All processes finish ....." << endl;
     // TODO: do summary of tasks
 }
 
