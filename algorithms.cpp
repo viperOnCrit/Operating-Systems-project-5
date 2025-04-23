@@ -97,6 +97,19 @@ void shortest_time_remaining_first(std::vector<task> queue)
     cout << "<time " << currentTime << "> All processes finish ....." << endl;
     // TODO: do summary of tasks
 }
+void check_for_new_tasks(std::vector<task> &queue, int currentTime,std::vector<task> &activeLoop)
+{
+    for (int i = 0; i < queue.size(); i++) // check if any new tasks
+        {
+            task currentTask = queue[i];
+            if (queue[i].arrival_time <= currentTime)
+            {
+                activeLoop.push_back(queue[i]);
+                queue.erase(queue.begin() + i);
+                i--;
+            }
+        }
+}
 
 void round_robin(std::vector<task> queue,int timeQuantum = 1)
 { // NOT FINISHED
@@ -110,24 +123,15 @@ void round_robin(std::vector<task> queue,int timeQuantum = 1)
     bool taskPreformed = false;
     do
     {
-
-        for (int i = 0; i < queue.size(); i++) // check if any new tasks
-        {
-            task currentTask = queue[i];
-            if (queue[i].arrival_time <= currentTime)
-            {
-                activeLoop.push_back(queue[i]);
-                queue.erase(queue.begin() + i);
-                i--;
-            }
-        }
-        if (activeLoop.size() > 0)
+        check_for_new_tasks(queue, currentTime, activeLoop);     
+        if (activeLoop.size() > 0) // make sure there is a task to run
         {
             task currentTask = activeLoop[0];
             for (int i = 0; i < timeQuantum; i++)
             {
                 preform_active_task(currentTime, currentTask);
                 currentTime++;
+                check_for_new_tasks(queue, currentTime, activeLoop);
                 if (currentTask.burst_time <= 0)
                 {
                     break;
