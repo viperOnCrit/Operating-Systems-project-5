@@ -1,72 +1,51 @@
 #include <iostream>
 #include <fstream>
-#include <string>
-#include <sstream>
+#include <vector>
+#include <unistd.h>
+#include "readFile.h"
+#include "algorithms.h"
+using namespace std;
 
-
-struct task
+int main()
 {
-    int id;
-    int arrival_time; // time instance at which a task arrives
-    int burst_time; // CPU time requested by a task
-};
-
-
-task create_task(std::string line) {
-    task p;
-    //split each line by space
-    using namespace std;
-    istringstream iss(line); // Use the input line to initialize the stringstream
-    string s;
-    int i = 0;
-    int value[3];
-    while ( std::getline(iss, s, ' ' ) ) { // Use iss as the input stream
-        value[i] = stoi(s); // Convert the string to an integer
-        i++;
-  }
-    p.id = value[0];
-    p.arrival_time = value[1];
-    p.burst_time = value[2];
-    return p;
-}
-
-void print_task(const task& t) {
-    std::cout << "Task ID: " << t.id 
-              << ", Arrival Time: " << t.arrival_time 
-              << ", Burst Time: " << t.burst_time 
-              << std::endl;
-}
-
-
-
-int main() {
-    std::ifstream inputFile("task.list"); // Open the file for reading
-    if (!inputFile) {
-        std::cerr << "Error: Could not open the file!" << std::endl;
-        return 1; // Exit with an error code
+    string inputFile = "task.list";
+    string line;
+    vector<task> tasks = read_tasks_from_file(inputFile); // Vector to store queue
+    cout << "There are "<< tasks.size() <<" tasks loaded from \"" << inputFile << "\"." << endl;
+    
+    // start the scheduling algorithm
+    cout << "please input mode [FCFS|RR|SRTF]: ";
+    string mode;
+    cin >> mode;
+    if (mode == "FCFS" || mode == "fcfs") //first come first serve
+    {
+        cout << "Starting First Come First Serve..." << endl;
+        sleep(1); //make sure the user sees the message
+        cout<< "========================================================================" << endl;
+        first_come_first_serve(tasks);
     }
 
-    std::string line;
-
-    while (std::getline(inputFile, line)) { // Read the file line by line
-      print_task(create_task(line));
+    else if (mode == "SRTF" || mode == "srtf")
+    {
+        cout << "Starting shortest remaining time first..." << endl;
+        sleep(1); //make sure the user sees the message
+        cout<< "========================================================================" << endl;
+        shortest_time_remaining_first(tasks);
     }
-    inputFile.close(); // Close the file
+        else if (mode == "RR" || mode == "rr")
+    {
 
-    //start the scheduling algorithm
-
-    /*
-    basic idea, make each task a thread, have have them all properlly start once the simulation starts
-    have them run in parallel, announcing that they want to start (with proper brust time)
-    the burst time is done with a sleep command 
-
-    */
-
-    //first come first serve
-    /* simple as, have each proccess get in  a queue when ready and pop the queue and let it run, repeat */
-
-    //round robin
-
-    //shortest remaining time first 
+        cout << "please input time quantum: ";
+        int timeQuantum; 
+        cin >> timeQuantum;
+        cout << "Starting Round Robin... with time quantum of " << timeQuantum << endl;
+        cout<< "========================================================================" << endl;
+        sleep(1); //make sure the user sees the message
+        round_robin(tasks,timeQuantum);
+    }
+    else
+    {
+        cout << "Invalid mode, closing..." << endl;
+    }
     return 0;
 }

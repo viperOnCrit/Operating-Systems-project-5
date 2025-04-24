@@ -1,5 +1,6 @@
 {
     "files.associations": {
+        "*.ASM": "powerpc",
         "*.rmd": "markdown",
         "array": "cpp",
         "atomic": "cpp",
@@ -47,6 +48,26 @@
         "stdexcept": "cpp",
         "streambuf": "cpp",
         "typeinfo": "cpp",
-        "sstream": "cpp"
-    }
+        "sstream": "cpp",
+        "readFile.C": "cpp",
+        "charconv": "cpp",
+        "chrono": "cpp",
+        "ctime": "cpp",
+        "ratio": "cpp",
+        "format": "cpp",
+        "iomanip": "cpp",
+        "semaphore": "cpp",
+        "span": "cpp",
+        "stop_token": "cpp",
+        "thread": "cpp",
+        "variant": "cpp",
+        ".cpp": "cpp",
+    },
+    "makefile.launchConfigurations": [
+        {
+            "cwd": "/home/viper/Operating Systems projects/Operating-Systems-project-5",
+            "binaryPath": "/home/viper/Operating Systems projects/Operating-Systems-project-5/main",
+            "binaryArgs": []
+        }
+    ]
 }
