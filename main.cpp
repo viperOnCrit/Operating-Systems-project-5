@@ -5,7 +5,6 @@
 #include "readFile.h"
 #include "algorithms.h"
 using namespace std;
-int atomictime = 5; // global variable to keep track of the current time
 
 
 
@@ -17,13 +16,13 @@ int main()
     cout << "There are "<< tasks.size() <<" tasks loaded from \"" << inputFile << "\"." << endl;
     
     // start the scheduling algorithm
-    cout << "please input mode [FCFS|RR|SRTF] (default: FCFS): ";
+    cout << "please input mode [FCFS|RR|SRTF]: ";
     string mode;
     cin >> mode;
     if (mode == "FCFS" || mode == "fcfs") //first come first serve
     {
         cout << "Starting First Come First Serve..." << endl;
-        sleep(1); // Sleep for a bit to make sure the user sees the message
+        sleep(1); //make sure the user sees the message
         cout<< "========================================================================" << endl;
         first_come_first_serve(tasks);
     }
@@ -31,14 +30,20 @@ int main()
     else if (mode == "SRTF" || mode == "srtf")
     {
         cout << "Starting shortest remaining time first..." << endl;
-        sleep(1); // Sleep for a bit to make sure the user sees the message
+        sleep(1); //make sure the user sees the message
         cout<< "========================================================================" << endl;
         shortest_time_remaining_first(tasks);
     }
         else if (mode == "RR" || mode == "rr")
     {
-        cout << "Starting Round Robin..." << endl;
-        round_robin(tasks,4);
+
+        cout << "please input time quantum: ";
+        int timeQuantum; 
+        cin >> timeQuantum;
+        cout << "Starting Round Robin... with time quantum of " << timeQuantum << endl;
+        cout<< "========================================================================" << endl;
+        sleep(1); //make sure the user sees the message
+        round_robin(tasks,timeQuantum);
     }
     else
     {

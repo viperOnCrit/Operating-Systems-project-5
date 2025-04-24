@@ -36,7 +36,6 @@ void first_come_first_serve(vector<task> queue)
                     currentTime--;
                     break;
                 }
-
             }
             if (taskPreformed)
             {
@@ -63,8 +62,8 @@ void shortest_time_remaining_first(std::vector<task> queue)
             if (currentTask.arrival_time <= currentTime) // looking for the shortest task
             {
                 if (currentTask.burst_time < shortestTask.burst_time)
-                { // we know for certain that this is the shortest we currently checked 
-                    shortestTask = currentTask; //set the shortest task
+                {                               // we know for certain that this is the shortest we currently checked
+                    shortestTask = currentTask; // set the shortest task
                     shortestTaskIndex = i;
                 }
                 else if (currentTask.burst_time == shortestTask.burst_time)
@@ -75,7 +74,6 @@ void shortest_time_remaining_first(std::vector<task> queue)
                         shortestTaskIndex = i;
                     }
                 }
-
             }
         }
         if (shortestTask.id != 0)
@@ -97,23 +95,24 @@ void shortest_time_remaining_first(std::vector<task> queue)
     cout << "<time " << currentTime << "> All processes finish ....." << endl;
     // TODO: do summary of tasks
 }
-void check_for_new_tasks(std::vector<task> &queue, int currentTime,std::vector<task> &activeLoop)
+
+void check_for_new_tasks(std::vector<task> &queue, int currentTime, std::vector<task> &activeLoop)
 {
     for (int i = 0; i < queue.size(); i++) // check if any new tasks
+    {
+        task currentTask = queue[i];
+        if (queue[i].arrival_time <= currentTime)
         {
-            task currentTask = queue[i];
-            if (queue[i].arrival_time <= currentTime)
-            {
-                activeLoop.push_back(queue[i]);
-                queue.erase(queue.begin() + i);
-                i--;
-            }
+            activeLoop.push_back(queue[i]);
+            queue.erase(queue.begin() + i);
+            i--;
         }
+    }
 }
 
-void round_robin(std::vector<task> queue,int timeQuantum = 1)
+void round_robin(std::vector<task> queue, int timeQuantum = 1)
 { // NOT FINISHED
-    if(timeQuantum <= 0)
+    if (timeQuantum <= 0)
     {
         cout << "Time quantum must be greater than 0" << endl;
         return;
@@ -123,7 +122,7 @@ void round_robin(std::vector<task> queue,int timeQuantum = 1)
     bool taskPreformed = false;
     do
     {
-        check_for_new_tasks(queue, currentTime, activeLoop);     
+        check_for_new_tasks(queue, currentTime, activeLoop);
         if (activeLoop.size() > 0) // make sure there is a task to run
         {
             task currentTask = activeLoop[0];
