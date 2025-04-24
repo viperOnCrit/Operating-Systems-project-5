@@ -9,7 +9,6 @@ using namespace std;
 int main()
 {
     string inputFile = "task.list";
-    string line;
     vector<task> tasks = read_tasks_from_file(inputFile); // Vector to store queue
     cout << "There are "<< tasks.size() <<" tasks loaded from \"" << inputFile << "\"." << endl;
     
@@ -38,7 +37,7 @@ int main()
         cout << "please input time quantum: ";
         int timeQuantum; 
         cin >> timeQuantum;
-        cout << "Starting Round Robin... with time quantum of " << timeQuantum << endl;
+        cout << "Starting Round Robin with time quantum of " << timeQuantum << "..." << endl;
         cout<< "========================================================================" << endl;
         sleep(1); //make sure the user sees the message
         round_robin(tasks,timeQuantum);

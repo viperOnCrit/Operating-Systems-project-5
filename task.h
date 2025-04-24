@@ -10,13 +10,16 @@
 struct task
 {
     int id;
-    int arrival_time; // time instance at which a task arrives
-    int burst_time;   // CPU time requested by a task
+    int arrivalTime; // when a task arrives
+    int burstTime;   // CPU time requested by a task
+    int turnaroundTime; 
+    int waitingTime;    
+    int responseTime;   
 };
 
 task create_task(std::string line);
 void print_task(const task &t);
-void finish_task(int time, std::vector<task> &queue, int taskID);
+void finish_task(int time, std::vector<task> &queue, int taskID, std::vector<task> &savedQueue);
 void preform_active_task(int time, task &task);
 
 #endif // TASK_H

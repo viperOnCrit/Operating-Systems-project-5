@@ -3,6 +3,9 @@
 #include "readFile.h"
 #include <algorithm> // Required for std::find
 using namespace std;
+int timeSlept = 0;
+
+
 
 bool contains(vector<task> queue, task t)
 {
@@ -16,8 +19,42 @@ bool contains(vector<task> queue, task t)
     return true;
 }
 
+void check_for_new_tasks(std::vector<task> &queue, int currentTime, std::vector<task> &activeLoop)
+{
+    for (int i = 0; i < queue.size(); i++) // check if any new tasks
+    {
+        task currentTask = queue[i];
+        if (queue[i].arrivalTime <= currentTime)
+        {
+            activeLoop.push_back(queue[i]);
+            queue.erase(queue.begin() + i);
+            i--;
+        }
+    }
+}
+
+void statsSummary(vector<task> queue, int totalTime, int timeSlept)
+{
+    int totalTurnaroundTime = 0;
+    int totalWaitingTime = 0;
+    int totalResponseTime = 0;
+    for (int i = 0; i < queue.size(); i++)
+    {
+        totalTurnaroundTime += queue[i].turnaroundTime;
+        totalWaitingTime += queue[i].waitingTime;
+        totalResponseTime += queue[i].responseTime;
+    }
+    cout << "Average Turnaround Time: " << (float)totalTurnaroundTime / queue.size() << endl;
+    cout << "Average Waiting Time: " << (float)totalWaitingTime / queue.size() << endl;
+    cout << "Average Response Time: " << (float)totalResponseTime / queue.size() << endl;
+    cout << "CPU Utilization: " << (100.0 * (totalTime - timeSlept) / totalTime) << "%" << endl;
+}
+
+//create a function to do time upkeep
+
 void first_come_first_serve(vector<task> queue)
 {
+    vector<task> savedQueue; // used to save the finished tasks
     int currentTime = 0; // this is the current time
     while (queue.size() > 0)
     {
@@ -25,14 +62,14 @@ void first_come_first_serve(vector<task> queue)
         for (int i = 0; i < queue.size(); i++) // check if any new tasks
         {
             task currentTask = queue[i];
-            while (currentTask.arrival_time <= currentTime)
+            while (currentTask.arrivalTime <= currentTime)
             {
                 taskPreformed = true;
                 preform_active_task(currentTime, queue[i]);
                 currentTime++;
-                if (queue[i].burst_time <= 0)
+                if (queue[i].burstTime <= 0)
                 {
-                    finish_task(currentTime, queue, i);
+                    finish_task(currentTime, queue, i, savedQueue);
                     currentTime--;
                     break;
                 }
@@ -42,14 +79,20 @@ void first_come_first_serve(vector<task> queue)
                 break;
             }
         }
+        if (!taskPreformed)
+        {
+            cout << "<time " << currentTime << "> WAITED FOR TASK " << endl;
+            timeSlept++;
+        }
         currentTime++; // wait
     }
     cout << "<time " << currentTime << "> All processes finish ....." << endl;
-    // TODO: summary of tasks
+    statsSummary(savedQueue, currentTime, timeSlept);
 }
 
 void shortest_time_remaining_first(std::vector<task> queue)
 {
+    vector<task> savedQueue; // used to save the finished tasks
     int currentTime = 0; // this is the current time
     while (queue.size() > 0)
     {
@@ -59,16 +102,16 @@ void shortest_time_remaining_first(std::vector<task> queue)
         for (int i = 0; i < queue.size(); i++) // check if any new tasks
         {
             task currentTask = queue[i];
-            if (currentTask.arrival_time <= currentTime) // looking for the shortest task
+            if (currentTask.arrivalTime <= currentTime) // looking for the shortest task
             {
-                if (currentTask.burst_time < shortestTask.burst_time)
+                if (currentTask.burstTime < shortestTask.burstTime)
                 {                               // we know for certain that this is the shortest we currently checked
                     shortestTask = currentTask; // set the shortest task
                     shortestTaskIndex = i;
                 }
-                else if (currentTask.burst_time == shortestTask.burst_time)
+                else if (currentTask.burstTime == shortestTask.burstTime)
                 { // if we have a tie, we will pick the one that arrived first
-                    if (currentTask.arrival_time < shortestTask.arrival_time)
+                    if (currentTask.arrivalTime < shortestTask.arrivalTime)
                     {
                         shortestTask = currentTask;
                         shortestTaskIndex = i;
@@ -81,37 +124,27 @@ void shortest_time_remaining_first(std::vector<task> queue)
             taskPreformed = true;
             preform_active_task(currentTime, queue[shortestTaskIndex]);
             currentTime++;
-            if (queue[shortestTaskIndex].burst_time <= 0)
+            if (queue[shortestTaskIndex].burstTime <= 0)
             {
-                finish_task(currentTime, queue, shortestTaskIndex);
+                finish_task(currentTime, queue, shortestTaskIndex, savedQueue);
             }
         }
         else
         {
             cout << "<time " << currentTime << "> WAITED FOR TASK " << endl;
+            timeSlept++;
             currentTime++; // wait
         }
     }
     cout << "<time " << currentTime << "> All processes finish ....." << endl;
-    // TODO: do summary of tasks
+    statsSummary(savedQueue, currentTime, timeSlept);
 }
 
-void check_for_new_tasks(std::vector<task> &queue, int currentTime, std::vector<task> &activeLoop)
-{
-    for (int i = 0; i < queue.size(); i++) // check if any new tasks
-    {
-        task currentTask = queue[i];
-        if (queue[i].arrival_time <= currentTime)
-        {
-            activeLoop.push_back(queue[i]);
-            queue.erase(queue.begin() + i);
-            i--;
-        }
-    }
-}
+
 
 void round_robin(std::vector<task> queue, int timeQuantum = 1)
 { // NOT FINISHED
+    vector<task> savedQueue; // used to save the finished tasks
     if (timeQuantum <= 0)
     {
         cout << "Time quantum must be greater than 0" << endl;
@@ -131,14 +164,14 @@ void round_robin(std::vector<task> queue, int timeQuantum = 1)
                 preform_active_task(currentTime, currentTask);
                 currentTime++;
                 check_for_new_tasks(queue, currentTime, activeLoop);
-                if (currentTask.burst_time <= 0)
+                if (currentTask.burstTime <= 0)
                 {
                     break;
                 }
             }
-            if (currentTask.burst_time <= 0)
+            if (currentTask.burstTime <= 0)
             { // removed if finished
-                finish_task(currentTime, activeLoop, 0);
+                finish_task(currentTime, activeLoop, 0, savedQueue);
                 activeLoop.erase(activeLoop.begin());
             }
             else
@@ -151,9 +184,10 @@ void round_robin(std::vector<task> queue, int timeQuantum = 1)
         else
         {
             cout << "<time " << currentTime << "> WAITED FOR TASK " << endl;
+            timeSlept++;
             currentTime++; // wait
         }
     } while (queue.size() > 0 || activeLoop.size() > 0);
     cout << "<time " << currentTime << "> All processes finish ......" << endl;
-    // TODO: summary of tasks
+    statsSummary(savedQueue, currentTime, timeSlept);
 }
