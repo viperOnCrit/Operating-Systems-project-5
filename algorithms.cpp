@@ -53,7 +53,7 @@ void shortest_time_remaining_first(std::vector<task> queue)
     int currentTime = 0; // this is the current time
     while (queue.size() > 0)
     {
-        task shortestTask = create_task("0 0 99999999");
+        task shortestTask = create_task("0 0 99999999"); // if this task tries to run we know we didn't find a task
         int shortestTaskIndex = -1;
         bool taskPreformed = false;
         for (int i = 0; i < queue.size(); i++) // check if any new tasks
