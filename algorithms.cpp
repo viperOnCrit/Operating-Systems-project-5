@@ -141,13 +141,13 @@ void round_robin(std::vector<task> queue,int timeQuantum = 1)
             { // removed if finished
                 finish_task(currentTime, activeLoop, 0);
                 activeLoop.erase(activeLoop.begin());
-                check_for_new_tasks(queue, currentTime, activeLoop);
             }
             else
             { // but to back of loop if not finished
                 activeLoop.push_back(currentTask);
                 activeLoop.erase(activeLoop.begin());
             }
+            check_for_new_tasks(queue, currentTime, activeLoop);
         }
         else
         {
