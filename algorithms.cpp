@@ -44,7 +44,7 @@ void stats_summary(vector<task> queue, int totalTime, int timeSlept)
         totalWaitingTime += queue[i].waitingTime;
         cout << queue[i].id<< ", Wait: " << queue[i].waitingTime<< endl; //for debugging, remove later
         totalResponseTime += queue[i].responseTime;
-        totalTurnaroundTime += queue[i].waitingTime + queue[i].responseTime;
+        totalTurnaroundTime += queue[i].turnaroundTime;
     }
     cout<< "========================================================================" << endl;
     cout << "Average Waiting Time:    " << (float)totalWaitingTime / queue.size() << endl;
@@ -165,9 +165,9 @@ void shortest_time_remaining_first(std::vector<task> queue)
 }
 
 
-
+//TODO: fix stats
 void round_robin(std::vector<task> queue, int timeQuantum = 1)
-{ // NOT FINISHED
+{ 
     vector<task> savedQueue; // used to save the finished tasks
     if (timeQuantum <= 0)
     {

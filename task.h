@@ -14,6 +14,7 @@ struct task
     int burstTime;   // CPU time requested by a task
     int responseTime;   // time taken for intial response
     int waitingTime;    // time spent waiting for CPU after intial response
+    int turnaroundTime; // time taken to finish the task
     bool started; // if the task has started
 };
 

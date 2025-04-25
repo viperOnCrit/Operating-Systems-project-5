@@ -26,6 +26,7 @@ task create_task(string line)
     p.burstTime = value[2];
     p.responseTime = 0; // Initialize response time
     p.waitingTime = 0;  // Initialize waiting time
+    p.turnaroundTime = 0; // Initialize turnaround time
     p.started = false;  // Initialize started flag
     return p;
 }
@@ -44,6 +45,7 @@ void finish_task(int time, vector<task> &queue, int taskID, vector<task> &savedQ
     // update the turnaround time, waiting time, and response time
     savedQueue.push_back(queue[taskID]);
     cout << "<time " << time << "> process " << queue[taskID].id << " is finished..." << endl; // print out the finish message
+    queue[taskID].turnaroundTime = time - queue[taskID].arrivalTime; // update the turnaround time
     queue.erase(queue.begin() + taskID); //remove from active queue
 }
 
