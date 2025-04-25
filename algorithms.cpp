@@ -1,7 +1,7 @@
 #include <vector>
 #include "task.h"
 #include "readFile.h"
-#include <algorithm> // Required for std::find
+
 using namespace std;
 int timeSlept = 0;
 
@@ -42,9 +42,9 @@ void stats_summary(vector<task> queue, int totalTime, int timeSlept)
     for (int i = 0; i < queue.size(); i++)
     {
         totalWaitingTime += queue[i].waitingTime;
-        cout << queue[i].id<< ", Wait: " << queue[i].waitingTime<< endl; //for debugging, remove later
         totalResponseTime += queue[i].responseTime;
         totalTurnaroundTime += queue[i].turnaroundTime;
+        cout << queue[i].id<< ", Wait: " << queue[i].waitingTime<< ", Responce: " << queue[i].responseTime <<", Turn: " << queue[i].turnaroundTime <<  endl; //for debugging, remove later
     }
     cout<< "========================================================================" << endl;
     cout << "Average Waiting Time:    " << (float)totalWaitingTime / queue.size() << endl;
@@ -56,7 +56,7 @@ void stats_summary(vector<task> queue, int totalTime, int timeSlept)
 }
 
 // updates the waiting time and response time of all tasks in the queue (except the one that is running)
-void update_sats(vector<task> &queue, int taskID, int time)
+void update_stats(vector<task> &queue, int taskID, int time)
 {  
     for (int i = 0; i < queue.size(); i++)
     {
@@ -72,7 +72,7 @@ void update_sats(vector<task> &queue, int taskID, int time)
 // simulates the CPU waiting for a task to arrive
 void wait_on_CPU(vector<task> &queue, int currentTime){
     cout << "<time " << currentTime << "> WAITED FOR TASK " << endl;
-    update_sats(queue, 0,currentTime);
+    update_stats(queue, 0,currentTime);
     timeSlept++;
 }
 
@@ -90,7 +90,7 @@ void first_come_first_serve(vector<task> queue)
             {
                 taskPreformed = true;
                 preform_active_task(currentTime, queue[i]);
-                update_sats(queue, queue[i].id,currentTime);
+                update_stats(queue, queue[i].id,currentTime);
                 currentTime++;
                 if (queue[i].burstTime <= 0)
                 {
@@ -147,7 +147,7 @@ void shortest_time_remaining_first(std::vector<task> queue)
         { // found a task to run
             taskPreformed = true;
             preform_active_task(currentTime, queue[shortestTaskIndex]);
-            update_sats(queue, queue[shortestTaskIndex].id, currentTime);
+            update_stats(queue, queue[shortestTaskIndex].id, currentTime);
             currentTime++;
             if (queue[shortestTaskIndex].burstTime <= 0)
             {
@@ -186,7 +186,7 @@ void round_robin(std::vector<task> queue, int timeQuantum = 1)
             {
                 check_for_new_tasks(queue, currentTime, activeLoop);
                 preform_active_task(currentTime, currentTask);
-                update_sats(activeLoop, currentTask.id,currentTime);
+                update_stats(activeLoop, currentTask.id,currentTime);
                 currentTime++;
 
                 if (currentTask.burstTime <= 0)
