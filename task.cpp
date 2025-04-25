@@ -24,6 +24,9 @@ task create_task(string line)
     p.id = value[0];
     p.arrivalTime = value[1];
     p.burstTime = value[2];
+    p.responseTime = 0; // Initialize response time
+    p.waitingTime = 0;  // Initialize waiting time
+    p.started = false;  // Initialize started flag
     return p;
 }
 
@@ -46,6 +49,11 @@ void finish_task(int time, vector<task> &queue, int taskID, vector<task> &savedQ
 
 void preform_active_task(int time, task &task)
 {
+
     cout << "<time " << time << "> process " << task.id << " is running" << endl;
+    if (!task.started){
+        task.responseTime = time - task.arrivalTime; // update the response time
+        task.started = true; // set the task as started
+    }
     task.burstTime--;
 }

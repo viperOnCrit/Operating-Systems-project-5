@@ -12,9 +12,9 @@ struct task
     int id;
     int arrivalTime; // when a task arrives
     int burstTime;   // CPU time requested by a task
-    int turnaroundTime; 
-    int waitingTime;    
-    int responseTime;   
+    int responseTime;   // time taken for intial response
+    int waitingTime;    // time spent waiting for CPU after intial response
+    bool started; // if the task has started
 };
 
 task create_task(std::string line);
