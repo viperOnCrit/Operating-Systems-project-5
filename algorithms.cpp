@@ -184,10 +184,11 @@ void round_robin(std::vector<task> queue, int timeQuantum = 1)
             task currentTask = activeLoop[0];
             for (int i = 0; i < timeQuantum; i++)
             {
-                preform_active_task(currentTime, currentTask);
-                update_sats(queue, currentTask.id,currentTime);
-                currentTime++;
                 check_for_new_tasks(queue, currentTime, activeLoop);
+                preform_active_task(currentTime, currentTask);
+                update_sats(activeLoop, currentTask.id,currentTime);
+                currentTime++;
+
                 if (currentTask.burstTime <= 0)
                 {
                     break;
@@ -196,7 +197,6 @@ void round_robin(std::vector<task> queue, int timeQuantum = 1)
             if (currentTask.burstTime <= 0)
             { // removed if finished
                 finish_task(currentTime, activeLoop, 0, savedQueue);
-                activeLoop.erase(activeLoop.begin());
             }
             else
             { // but to back of loop if not finished
