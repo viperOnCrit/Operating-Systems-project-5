@@ -5,6 +5,9 @@
 
 using namespace std;
 int timeSlept = 0;
+//Joey Katz
+//algorithms.cpp
+//copilot helped explain to me how RR works
 
 bool contains(vector<task> queue, task t)
 {

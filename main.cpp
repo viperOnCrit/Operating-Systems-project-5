@@ -5,13 +5,17 @@
 #include "readFile.h"
 #include "algorithms.h"
 using namespace std;
+//Joey Katz
+//main.cpp
+//copilot helped with giving me a starting point for main.cpp and explained to me how to do basic c++ stuff since its been awhile since I have done c++
+
 
 int main(int argc, char *argv[])
 {
     // check if the user has provided a file name
     if (argc < 2)
     {
-        cout << "please provide a file name and algorithm as an argument" << endl;
+        cout << "please provide a file name and algorithm as an argument (format is [taskFile [FCFS|RR|SRTF] [time_quantum]])" << endl;
         return 1;
     }
     // read the tasks from the file

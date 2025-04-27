@@ -4,6 +4,9 @@
 #include <sstream>
 #include <iostream>
 #include <vector>
+//Joey Katz
+//readFile.cpp
+//copilot helped explain to me how to read a file in c++
 
 using namespace std;
 

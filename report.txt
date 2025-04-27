@@ -1,0 +1,17 @@
+7.1
+    1. used functions and put all algorithms in a sperate file
+    2a. for FCFS i simply iterate through the list, on each object i preform the task in a loop till it completes. 
+    2b. for RR i made two queues, on which holds the current active tasks and another which holds the ones for later. i check for new tasks any time, when a task gets through its quantum time it is put at the back of the list
+    2c. for shortest time remaining first, i interate through the list looking for the lowest time then execute that task
+    3. whenever time is advanced i run a function that adds waiting time to each non ran task
+    4. whenever a task first runs, task.responseTime = time - task.arrivalTime
+    5. when a task finishes, time- arrival time
+    6. used the built in C++ system for comand line parsing
+7.2
+    1. decently
+    2. yes
+    3. yes
+7.3
+    1. I would say so.
+    2. not that innovative, it works and thats what matters
+    3. i hope so
