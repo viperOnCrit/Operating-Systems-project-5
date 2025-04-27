@@ -1,4 +1,5 @@
 #include <vector>
+#include <iomanip>
 #include "task.h"
 #include "readFile.h"
 
@@ -47,11 +48,10 @@ void stats_summary(vector<task> queue, int totalTime, int timeSlept)
         cout << queue[i].id<< ", Wait: " << queue[i].waitingTime<< ", Responce: " << queue[i].responseTime <<", Turn: " << queue[i].turnaroundTime <<  endl; //for debugging, remove later
     }
     cout<< "========================================================================" << endl;
-    cout << "Average Waiting Time:    " << (float)totalWaitingTime / queue.size() << endl;
-
-    cout << "Average Response Time:   " << (float)totalResponseTime / queue.size() << endl;
-    cout << "Average Turnaround Time: " << (float)totalTurnaroundTime / queue.size() << endl;
-    cout << "CPU Utilization:         " << (100.0 * (totalTime - timeSlept) / totalTime) << "%" << endl;
+    cout << "Average Waiting Time:    " << fixed << setprecision(2) << (float)totalWaitingTime / queue.size() << endl;
+    cout << "Average Response Time:   " << fixed << setprecision(2) << (float)totalResponseTime / queue.size() << endl;
+    cout << "Average Turnaround Time: " << fixed << setprecision(2) << (float)totalTurnaroundTime / queue.size() << endl;
+    cout << "CPU Utilization:         " << fixed << setprecision(2) << (float)(100.0 * (totalTime - timeSlept) / totalTime) << "%" << endl;
     cout<< "========================================================================" << endl;
 }
 
@@ -62,7 +62,7 @@ void update_stats(vector<task> &queue, int taskID, int time)
     {
         if (queue[i].id != taskID)
         {
-            if (!queue[i].started && queue[i].arrivalTime <= time)
+            if (queue[i].arrivalTime <= time)
             {
                 queue[i].waitingTime++;
             }
@@ -72,7 +72,7 @@ void update_stats(vector<task> &queue, int taskID, int time)
 // simulates the CPU waiting for a task to arrive
 void wait_on_CPU(vector<task> &queue, int currentTime){
     cout << "<time " << currentTime << "> WAITED FOR TASK " << endl;
-    update_stats(queue, 0,currentTime);
+    update_stats(queue, 0 ,currentTime);
     timeSlept++;
 }
 
@@ -196,6 +196,7 @@ void round_robin(std::vector<task> queue, int timeQuantum = 1)
             }
             if (currentTask.burstTime <= 0)
             { // removed if finished
+                activeLoop[0] = currentTask;
                 finish_task(currentTime, activeLoop, 0, savedQueue);
             }
             else
