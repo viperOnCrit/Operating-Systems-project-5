@@ -6,18 +6,21 @@
 #include "algorithms.h"
 using namespace std;
 
-int main()
+int main(int argc, char *argv[])
 {
-    cout << "please input a file name: ";
-    string inputFile;
-    cin >> inputFile;
-    vector<task> tasks = read_tasks_from_file(inputFile); // Vector to store queue
-    cout << "There are " << tasks.size() << " tasks loaded from \"" << inputFile << "\"." << endl;
-
+    // check if the user has provided a file name
+    if (argc < 2)
+    {
+        cout << "please provide a file name and algorithm as an argument" << endl;
+        return 1;
+    }
+    // read the tasks from the file
+    string fileName = argv[1];
+    cout << "Reading tasks from file: " << fileName << endl;
+    vector<task> tasks = read_tasks_from_file(fileName); // Vector to store queue
+    cout << "There are " << tasks.size() << " tasks loaded from \"" << fileName << "\"." << endl;
     // start the scheduling algorithm
-    cout << "please input mode [FCFS|RR|SRTF]: ";
-    string mode;
-    cin >> mode;
+    string mode = argv[2]; // get the mode from the command line argument
     if (mode == "FCFS" || mode == "fcfs") // first come first serve
     {
         cout << "Starting First Come First Serve..." << endl;
@@ -35,10 +38,13 @@ int main()
     }
     else if (mode == "RR" || mode == "rr")
     {
-
+        if(argc < 4)
+        {
+            cout << "please provide a time quantum as an argument" << endl;
+            return 1;
+        }
         cout << "please input time quantum: ";
-        int timeQuantum;
-        cin >> timeQuantum;
+        int timeQuantum = std::stoi(argv[3]);
         cout << "Starting Round Robin with time quantum of " << timeQuantum << "..." << endl;
         cout << "========================================================================" << endl;
         sleep(1); // make sure the user sees the message
