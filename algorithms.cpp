@@ -127,7 +127,6 @@ void shortest_time_remaining_first(std::vector<task> queue)
     {
         task shortestTask = create_task("0 0 99999999"); // if this task tries to run we know we didn't find a task
         int shortestTaskIndex = -1;
-        bool taskPreformed = false;
         for (int i = 0; i < queue.size(); i++) // check if any new tasks
         {
             task currentTask = queue[i];
@@ -150,7 +149,6 @@ void shortest_time_remaining_first(std::vector<task> queue)
         }
         if (shortestTask.id != 0)
         { // found a task to run
-            taskPreformed = true;
             preform_active_task(currentTime, queue[shortestTaskIndex]);
             update_stats(queue, queue[shortestTaskIndex].id, currentTime);
             currentTime++;
@@ -169,7 +167,7 @@ void shortest_time_remaining_first(std::vector<task> queue)
     stats_summary(savedQueue, currentTime, timeSlept);
 }
 
-// TODO: fix stats
+
 void round_robin(std::vector<task> queue, int timeQuantum = 1)
 {
     vector<task> savedQueue; // used to save the finished tasks

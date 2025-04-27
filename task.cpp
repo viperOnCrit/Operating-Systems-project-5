@@ -49,7 +49,6 @@ void finish_task(int time, vector<task> &queue, int taskID, vector<task> &savedQ
     // update the turnaround time, waiting time, and response time
 
     cout << "<time " << time << "> process " << queue[taskID].id << " is finished..." << endl; // print out the finish message
-    int test = queue[taskID].arrivalTime;
     queue[taskID].turnaroundTime = time - queue[taskID].arrivalTime; // update the turnaround time
     savedQueue.push_back(queue[taskID]);
     queue.erase(queue.begin() + taskID); // remove from active queue
