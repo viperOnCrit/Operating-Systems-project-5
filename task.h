@@ -10,12 +10,12 @@
 struct task
 {
     int id;
-    int arrivalTime; // when a task arrives
-    int burstTime;   // CPU time requested by a task
+    int arrivalTime;    // when a task arrives
+    int burstTime;      // CPU time requested by a task
     int responseTime;   // time taken for intial response
     int waitingTime;    // time spent waiting for CPU after intial response
     int turnaroundTime; // time taken to finish the task
-    bool started; // if the task has started
+    bool started;       // if the task has started
 };
 
 task create_task(std::string line);
