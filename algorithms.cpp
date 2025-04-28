@@ -1,5 +1,6 @@
 #include <vector>
 #include <iomanip>
+#include <climits>
 #include "task.h"
 #include "readFile.h"
 
@@ -8,10 +9,17 @@ int timeSlept = 0;
 //Joey Katz
 //algorithms.cpp
 //copilot helped explain to me how RR works
+//copilot spefically created limit_to_int (though thats only to stop warnings from the queue.size() function)
+int limit_to_int(unsigned long value) {
+    if (value > INT_MAX) {
+        return INT_MAX; // Clamp to INT_MAX
+    }
+    return static_cast<int>(value); // Safe cast
+}
 
 bool contains(vector<task> queue, task t)
 {
-    for (int i = 0; i < queue.size(); i++)
+    for (int i = 0; i < limit_to_int(queue.size()); i++)
     {
         if (queue[i].id == t.id)
         {
@@ -23,9 +31,8 @@ bool contains(vector<task> queue, task t)
 
 void check_for_new_tasks(std::vector<task> &queue, int currentTime, std::vector<task> &activeLoop)
 {
-    for (int i = 0; i < queue.size(); i++) // check if any new tasks
+    for (int i = 0; i < limit_to_int(queue.size()); i++) // check if any new tasks
     {
-        task currentTask = queue[i];
         if (queue[i].arrivalTime <= currentTime)
         {
             activeLoop.push_back(queue[i]);
@@ -41,7 +48,7 @@ void stats_summary(vector<task> queue, int totalTime, int timeSlept)
     int totalWaitingTime = 0;
     int totalResponseTime = 0;
     int totalTurnaroundTime = 0;
-    for (int i = 0; i < queue.size(); i++)
+    for (int i = 0; i < limit_to_int(queue.size()); i++)
     {
         totalWaitingTime += queue[i].waitingTime;
         totalResponseTime += queue[i].responseTime;
@@ -52,9 +59,9 @@ void stats_summary(vector<task> queue, int totalTime, int timeSlept)
         // for debugging, remove later
     }
     cout << "========================================================================" << endl;
-    cout << "Average Waiting Time:    " << fixed << setprecision(2) << (float)totalWaitingTime / queue.size() << endl;
-    cout << "Average Response Time:   " << fixed << setprecision(2) << (float)totalResponseTime / queue.size() << endl;
-    cout << "Average Turnaround Time: " << fixed << setprecision(2) << (float)totalTurnaroundTime / queue.size() << endl;
+    cout << "Average Waiting Time:    " << fixed << setprecision(2) << (float)totalWaitingTime / limit_to_int(queue.size()) << endl;
+    cout << "Average Response Time:   " << fixed << setprecision(2) << (float)totalResponseTime / limit_to_int(queue.size()) << endl;
+    cout << "Average Turnaround Time: " << fixed << setprecision(2) << (float)totalTurnaroundTime / limit_to_int(queue.size()) << endl;
     cout << "CPU Utilization:         " << fixed << setprecision(2) << (float)(100.0 * (totalTime - timeSlept) / totalTime) << "%" << endl;
     cout << "========================================================================" << endl;
 }
@@ -62,7 +69,7 @@ void stats_summary(vector<task> queue, int totalTime, int timeSlept)
 // updates the waiting time and response time of all tasks in the queue (except the one that is running)
 void update_stats(vector<task> &queue, int taskID, int time)
 {
-    for (int i = 0; i < queue.size(); i++)
+    for (int i = 0; i < limit_to_int(queue.size()); i++)
     {
         if (queue[i].id != taskID)
         {
@@ -85,10 +92,10 @@ void first_come_first_serve(vector<task> queue)
 {
     vector<task> savedQueue; // used to save the finished tasks
     int currentTime = 0;     // this is the current time
-    while (queue.size() > 0)
+    while (limit_to_int(queue.size()) > 0)
     {
         bool taskPreformed = false;
-        for (int i = 0; i < queue.size(); i++) // check if any new tasks
+        for (int i = 0; i < limit_to_int(queue.size()); i++) // check if any new tasks
         {
             task currentTask = queue[i];
             while (currentTask.arrivalTime <= currentTime)
@@ -123,11 +130,11 @@ void shortest_time_remaining_first(std::vector<task> queue)
 {
     vector<task> savedQueue; // used to save the finished tasks
     int currentTime = 0;     // this is the current time
-    while (queue.size() > 0)
+    while (limit_to_int(queue.size()) > 0)
     {
         task shortestTask = create_task("0 0 99999999"); // if this task tries to run we know we didn't find a task
         int shortestTaskIndex = -1;
-        for (int i = 0; i < queue.size(); i++) // check if any new tasks
+        for (int i = 0; i < limit_to_int(queue.size()); i++) // check if any new tasks
         {
             task currentTask = queue[i];
             if (currentTask.arrivalTime <= currentTime) // looking for the shortest task
@@ -214,7 +221,7 @@ void round_robin(std::vector<task> queue, int timeQuantum = 1)
             timeSlept++;
             currentTime++; // wait
         }
-    } while (queue.size() > 0 || activeLoop.size() > 0);
+    } while (limit_to_int(queue.size()) > 0 || activeLoop.size() > 0);
     cout << "<time " << currentTime << "> All processes finish ......" << endl;
     stats_summary(savedQueue, currentTime, timeSlept);
 }
